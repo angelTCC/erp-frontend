@@ -1,0 +1,206 @@
+
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+  <div class="w-full max-w-3xl rounded-xl bg-white shadow-xl">
+
+    <!-- HEADER -->
+    <div class="flex items-center justify-between border-b px-6 py-4">
+      <h2 class="text-lg font-semibold text-slate-900">Nuevo producto</h2>
+
+      <button
+        type="button"
+        (click)="cerrar.emit()"
+        aria-label="Cerrar"
+        class="rounded p-1 text-xl leading-none text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+      >
+        &times;
+      </button>
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="max-h-[75vh] space-y-4 overflow-y-auto p-6">
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <!-- CÓDIGO -->
+            <div>
+                <label class="mb-1 block text-sm font-medium text-slate-700">Código</label>
+                <input
+                type="text"
+                placeholder="Código del producto"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 outline-none focus:border-brand-500"
+                />
+            </div>
+
+            <!-- NOMBRE -->
+            <div>
+                <label class="mb-1 block text-sm font-medium text-slate-700">Nombre</label>
+                <input
+                type="text"
+                placeholder="Nombre del producto"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 outline-none focus:border-brand-500"
+                />
+            </div>
+        </div>
+
+      <!-- UNIDAD Y PESO -->
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-700">Unidad de medida</label>
+          <select class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 outline-none focus:border-brand-500">
+            <option value="">Seleccionar</option>
+            <option>Unidad</option>
+            <option>Kg</option>
+            <option>Litro</option>
+            <option>Metro</option>
+          </select>
+        </div>
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-700">Peso (kg)</label>
+          <input
+            type="number"
+            placeholder="0.00"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 outline-none focus:border-brand-500"
+          />
+        </div>
+      </div>
+
+      <!-- DIMENSIONES -->
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-700">Largo</label>
+          <input
+            type="number"
+            placeholder="0"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 outline-none focus:border-brand-500"
+          />
+        </div>
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-700">Ancho</label>
+          <input
+            type="number"
+            placeholder="0"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 outline-none focus:border-brand-500"
+          />
+        </div>
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-700">Alto</label>
+          <input
+            type="number"
+            placeholder="0"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 outline-none focus:border-brand-500"
+          />
+        </div>
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-700">Volumen</label>
+          <input
+            type="number"
+            placeholder="0"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 outline-none focus:border-brand-500"
+          />
+        </div>
+      </div>
+
+      <!-- SIGLA -->
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700">Sigla</label>
+        <input
+          type="text"
+          placeholder="Sigla del producto"
+          class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 outline-none focus:border-brand-500"
+        />
+      </div>
+
+      <!-- PRECIOS -->
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-700">Precio sin impuesto</label>
+          <input
+            type="number"
+            placeholder="0.00"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 outline-none focus:border-brand-500"
+          />
+        </div>
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-700">Precio con impuesto</label>
+          <input
+            type="number"
+            placeholder="0.00"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 outline-none focus:border-brand-500"
+          />
+        </div>
+      </div>
+
+      <!-- STOCK -->
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-700">Stock actual</label>
+          <input
+            type="number"
+            placeholder="0"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 outline-none focus:border-brand-500"
+          />
+        </div>
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-700">Stock inicial</label>
+          <input
+            type="number"
+            placeholder="0"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 outline-none focus:border-brand-500"
+          />
+        </div>
+      </div>
+
+      <!-- PUNTO DE REORDEN -->
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700">Punto de reorden</label>
+        <input
+          type="number"
+          placeholder="Cantidad mínima de stock"
+          class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 outline-none focus:border-brand-500"
+        />
+      </div>
+
+      <!-- TIPO DE VENTA -->
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700">Tipo de venta</label>
+        <select class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 outline-none focus:border-brand-500">
+          <option value="">Seleccionar</option>
+          <option>Por unidad</option>
+          <option>Por peso</option>
+          <option>Por volumen</option>
+        </select>
+      </div>
+
+      <!-- IMPUESTOS -->
+      <div class="flex flex-wrap gap-6 pt-1">
+        <label class="flex items-center gap-2 text-sm text-slate-700">
+          <input type="checkbox" class="h-4 w-4 rounded accent-brand-600" />
+          Tiene IGV
+        </label>
+
+        <label class="flex items-center gap-2 text-sm text-slate-700">
+          <input type="checkbox" class="h-4 w-4 rounded accent-brand-600" />
+          Tiene ISC
+        </label>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="flex justify-end gap-2 border-t px-6 py-4">
+      <button
+        type="button"
+        (click)="cerrar.emit()"
+        class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+      >
+        Cancelar
+      </button>
+      <button
+        type="button"
+        class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
+      >
+        Guardar producto
+      </button>
+    </div>
+
+  </div>
+</div>

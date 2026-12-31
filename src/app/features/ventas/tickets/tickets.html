@@ -1,0 +1,16 @@
+<app-page-header
+  title="Tickets"
+  subtitle="Tickets de venta y atención rápida"
+>
+  <button
+    type="button"
+    class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
+  >
+    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+    </svg>
+    Nuevo ticket
+  </button>
+</app-page-header>
+
+<app-data-table [columns]="columnas" [rows]="filas()" />

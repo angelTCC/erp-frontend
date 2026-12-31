@@ -1,0 +1,33 @@
+
+<!-- FILTROS -->
+
+<div class="mb-4 flex flex-wrap items-center gap-2">
+
+  <!-- buscador -->
+  <input
+    type="text"
+    placeholder="Buscar producto ..."
+    class="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-500 sm:w-64"
+  />
+
+  <!-- Nuevo comprobante -->
+  <button
+    type="button"
+    (click)="mostrarModal = true"
+    class="ml-auto h-11 rounded-lg bg-brand-600 px-3 text-sm font-medium text-white hover:bg-brand-700"
+  >
+    + Nuevo Item
+  </button>
+
+</div>
+    
+<!-- TABLA ============================= -->
+
+<app-data-table [columns]="columnas" [rows]="filas()" />
+
+
+<!-- MODAL -->
+
+@if (mostrarModal) {
+  <app-producto-modal (cerrar)="mostrarModal = false" />
+}

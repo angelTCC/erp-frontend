@@ -1,0 +1,14 @@
+<div class="flex h-screen flex-col bg-slate-50">
+  <app-header (toggleSidebar)="toggleSidebar()" />
+
+  <div class="flex flex-1 overflow-hidden">
+    <app-sidebar
+      [mobileOpen]="sidebarOpen()"
+      (closeMenu)="sidebarOpen.set(false)"
+    />
+
+    <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+      <router-outlet />
+    </main>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+<header
+  class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200 bg-white px-4 sm:px-6"
+>
+  <button
+    type="button"
+    class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 md:hidden"
+    (click)="toggleSidebar.emit()"
+    aria-label="Abrir menú"
+  >
+    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+    </svg>
+  </button>
+
+  <a routerLink="/inicio" class="flex shrink-0 items-center gap-2.5">
+    <span
+      class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white shadow-sm"
+    >
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M11.42 15.17 17.25 21A2.65 2.65 0 0 0 21 17.25l-5.83-5.83m0 0a5.98 5.98 0 0 0-1.28-6.4 5.98 5.98 0 0 0-6.4-1.28l3.19 3.19-2.5 2.5-3.19-3.19a5.98 5.98 0 0 0 1.28 6.4 5.98 5.98 0 0 0 6.4 1.28Z"
+        />
+      </svg>
+    </span>
+    <span class="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
+      Ferretería <span class="text-brand-600">Mendoza</span>
+    </span>
+  </a>
+
+  <nav class="ml-2 flex items-center gap-1 overflow-x-auto">
+    @for (item of navItems; track item.link) {
+      <a
+        [routerLink]="item.link"
+        routerLinkActive="bg-brand-50 text-brand-700"
+        #rla="routerLinkActive"
+        class="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+        [class.text-brand-700]="rla.isActive"
+      >
+        {{ item.label }}
+      </a>
+    }
+  </nav>
+
+  <div class="ml-auto flex items-center gap-3">
+    <div class="hidden text-right sm:block">
+      <p class="text-sm font-semibold leading-tight text-slate-800">Administrador</p>
+      <p class="text-xs leading-tight text-slate-400">Sucursal Central</p>
+    </div>
+    <span
+      class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-800 text-sm font-semibold text-white"
+    >
+      AM
+    </span>
+  </div>
+</header>

@@ -1,0 +1,321 @@
+
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3">
+  <div class="w-full max-w-5xl rounded-lg bg-white shadow-xl">
+
+    <!-- HEADER -->
+    <div class="flex items-center justify-between border-b px-4 py-3">
+      <h2 class="text-base font-semibold text-slate-900">Nuevo comprobante</h2>
+
+      <button
+        type="button"
+        (click)="cerrar.emit()"
+        aria-label="Cerrar"
+        class="rounded p-1 text-xl leading-none text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+      >
+        &times;
+      </button>
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="max-h-[78vh] space-y-3 overflow-y-auto p-4">
+
+      <!-- CABECERA -->
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-4">
+
+        <!-- SUCURSAL -->
+        <div>
+          <label class="mb-1 block text-xs font-medium text-slate-700">
+            Sucursal *
+          </label>
+
+          <select
+            name="idSucursal"
+            [(ngModel)]="comprobante.idSucursal"
+            required
+            class="h-9 w-full rounded border border-slate-300 bg-white px-2 text-sm"
+          >
+            <option [ngValue]="null" disabled>Seleccionar sucursal</option>
+            <option [ngValue]="1">Sucursal principal</option>
+            <option [ngValue]="2">Sucursal secundaria</option>
+          </select>
+        </div>
+
+        <!-- TIPO DE MONEDA  -->
+        <div>
+          <label class="mb-1 block text-xs font-medium text-slate-700">Tipo de moneda</label>
+          <select
+            [(ngModel)]="comprobante.moneda"
+            class="h-9 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none focus:border-brand-500"
+          > 
+            <option value="PEN">Soles</option>
+            <option value="USD">Dólares</option>
+          </select>
+        </div>
+
+        <!-- FECHA DE EMISION -->
+        <div>
+          <label class="mb-1 block text-xs font-medium text-slate-700">Fecha de emisión</label>
+          <input
+            type="date"
+            [(ngModel)] = "comprobante.fechaEmision"
+            class="h-9 w-full rounded border border-slate-300 px-2 text-sm outline-none focus:border-brand-500"
+          />
+        </div>
+
+        <!-- GUIA DE REMISION  -->
+        <div>
+          <label class="mb-1 block text-xs font-medium text-slate-700">Guía de remisión</label>
+          <input
+            type="text"
+            placeholder="N° de guía"
+            class="h-9 w-full rounded border border-slate-300 px-2 text-sm outline-none focus:border-brand-500"
+          />
+        </div>
+
+        <!-- TIPO DE DOCUMENTO  -->
+        <div>
+          <label class="mb-1 block text-xs font-medium text-slate-700">Tipo de documento</label>
+          <div class="flex h-9 items-center gap-3">
+            <label class="flex items-center gap-1 text-xs text-slate-700">
+              <input
+                type="radio"
+                name="documento"
+                class="accent-brand-600"
+                [checked]="comprobante.codigoTipoDoc === '03'"
+                (change)="setTipoDoc('03')"
+              />
+              Boleta
+            </label>
+            <label class="flex items-center gap-1 text-xs text-slate-700">
+              <input
+                type="radio"
+                name="documento"
+                class="accent-brand-600"
+                [checked]="comprobante.codigoTipoDoc === '01'"
+                (change)="setTipoDoc('01')"
+              />
+              Factura
+            </label>
+          </div>
+
+          <!-- NUMERO -->
+          <input 
+            type="number"
+            placeholder="Numero de comprobante"
+            [(ngModel)]="comprobante.numero"
+            class="h-9 w-full rounded border border-slate-300 px-2 text-sm"
+          />
+        </div>
+
+      </div>
+
+      <!-- CLIENTE -->
+      <div>
+        <div class="mb-2 flex items-center justify-between">
+          <h3 class="text-sm font-semibold text-slate-800">Cliente</h3>
+          <button
+            type="button"
+            class="rounded border border-slate-300 px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50"
+          >
+            Buscar cliente
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 rounded border border-slate-200 p-3 sm:grid-cols-3">
+          <div>
+            <p class="text-xs text-slate-500">ID Cliente</p>
+            <input 
+              type="number"
+              placeholder="ID del cliente"
+              [(ngModel)]="comprobante.idCliente"
+              class="h-8 w-full rounded border border-slate-300 px-2 text-sm"
+            />
+            <p class="text-sm text-slate-800">---</p>
+            <p class="mt-1 text-xs text-slate-500">Dirección</p>
+            <p class="text-sm text-slate-800">---</p>
+          </div>
+
+          <div>
+            <p class="text-xs text-slate-500">Tipo de documento</p>
+            <p class="text-sm text-slate-800">---</p>
+            <p class="mt-1 text-xs text-slate-500">Nro. documento</p>
+            <p class="text-sm text-slate-800">---</p>
+          </div>
+
+          <div>
+            <p class="text-xs text-slate-500">Vendedor</p>
+            <p class="text-sm text-slate-800">---</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIPO DE OPERACIÓN -->
+      <div>
+        <div class="flex">
+          <label class="mb-1 block text-xs font-medium text-slate-700">Tipo de operación</label>
+          <select class="h-9 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none focus:border-brand-500">
+            <option>Venta interna</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- PRODUCTOS -->
+      <div>
+        <h3 class="mb-2 text-sm font-semibold text-slate-800">Productos</h3>
+
+        <div class="mb-2 flex gap-2">
+          <input
+            type="text"
+            placeholder="Ingresa el código del producto"
+            class="h-9 flex-1 rounded border border-slate-300 px-2 text-sm outline-none focus:border-brand-500"
+          />
+
+          <button
+            type="button"
+            class="rounded bg-brand-600 px-3 text-xs font-medium text-white hover:bg-brand-700"
+          >
+            + Agregar ítem
+          </button>
+        </div>
+
+        <div class="overflow-x-auto rounded border border-slate-200">
+          <table class="w-full min-w-[700px] text-xs">
+            <thead class="border-b bg-slate-50 text-left text-slate-600">
+              <tr>
+                <th class="px-2 py-2 font-medium">Código</th>
+                <th class="px-2 py-2 font-medium">Producto</th>
+                <th class="px-2 py-2 font-medium">U.M.</th>
+                <th class="px-2 py-2 text-right font-medium">Cantidad</th>
+                <th class="px-2 py-2 text-right font-medium">Prec. unit.</th>
+                <th class="px-2 py-2 text-right font-medium">Dscto.</th>
+                <th class="px-2 py-2 text-right font-medium">Importe</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="7" class="px-2 py-4 text-center text-slate-400">
+                  No hay productos agregados
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FORMAS DE PAGO -->
+      <div>
+        <!-- <h3 class="mb-2 text-sm font-semibold text-slate-800">Formas de pago</h3> -->
+        <div class="flex">
+          <label>Formas de pago</label>
+          <select
+            [(ngModel)]="comprobante.condicionPago"
+            class="h-9 w-full rounded border border-slate-300 bg-white px-2 text-sm outline-none focus:border-brand-500"
+          >
+            <option value="Contado">Contado</option>
+            <option value="Crédito">Crédito</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- RESUMEN -->
+      <div class="grid grid-cols-1 gap-4 border-t pt-3 sm:grid-cols-2">
+
+        <div>
+          <h3 class="mb-2 text-sm font-semibold text-slate-800">Otros datos</h3>
+
+          <input
+            type="text"
+            placeholder="Observaciones..."
+            [(ngModel)]="comprobante.observaciones"
+            class="h-9 w-full rounded border border-slate-300 px-2 text-sm outline-none focus:border-brand-500"
+          />
+
+          <div class="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+            <label class="flex items-center gap-1 text-xs text-slate-700">
+              <input type="checkbox" class="accent-brand-600" />
+              Venta gratuita
+            </label>
+
+            <label class="flex items-center gap-1 text-xs text-slate-700">
+              <input type="checkbox" class="accent-brand-600" />
+              Es anticipo
+            </label>
+
+            <label class="flex items-center gap-1 text-xs text-slate-700">
+              <input type="checkbox" class="accent-brand-600" />
+              Aplicar detracción
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <!-- <h3 class="mb-2 text-sm font-semibold text-slate-800">Resumen de venta</h3> -->
+
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-600">Subtotal ventas</span>
+              <span class="text-slate-800">S/ 0.00</span>
+            </div>
+
+            <div class="flex justify-between">
+              <span class="text-slate-600">Anticipos</span>
+              <span class="text-slate-800">S/ 0.00</span>
+            </div>
+
+            <div class="flex justify-between">
+              <span class="text-slate-600">Descuentos</span>
+              <span class="text-slate-800">S/ 0.00</span>
+            </div>
+
+            <div class="flex justify-between">
+              <span class="text-slate-600">Valor de venta</span>
+              <span class="text-slate-800">S/ 0.00</span>
+            </div>
+
+            <div class="flex justify-between">
+              <span class="text-slate-600">ISC</span>
+              <span class="text-slate-800">S/ 0.00</span>
+            </div>
+
+            <div class="flex justify-between">
+              <span class="text-slate-600">IGV (18%)</span>
+              <span class="text-slate-800">S/ 0.00</span>
+            </div>
+
+            <div class="flex justify-between">
+              <span class="text-slate-600">Otros cargos</span>
+              <span class="text-slate-800">S/ 0.00</span>
+            </div>
+
+            <div class="flex justify-between border-t pt-2 text-sm font-semibold">
+              <span>Total</span>
+              <span>S/ 0.00</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="flex justify-end gap-2 border-t px-4 py-3">
+      <button
+        type="button"
+        (click)="cerrar.emit()"
+        class="rounded border border-slate-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
+      >
+        Cancelar
+      </button>
+
+      <button
+        type="button"
+        (click)="guardar()"
+        class="rounded bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+      >
+        Guardar comprobante
+      </button>
+    </div>
+
+  </div>
+</div>
